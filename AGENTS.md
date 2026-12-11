@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## The Rose Files
+- Puzzle answers and the archive password live only in src/lib/rose.server.ts / secrets; client checks go through src/lib/rose.functions.ts. Why: answers must never reach the browser bundle.
+- The letters table has RLS on with no policies; only server functions (admin client) read/write it. Why: participants must never read letters.
+- Archive auth is an HMAC-signed httpOnly cookie (ARCHIVE_SESSION_SECRET). Why: one shared password, no accounts.
+- Music and sound effects are synthesized with Web Audio in src/lib/audio.ts. Why: original audio, no licensing or asset files.

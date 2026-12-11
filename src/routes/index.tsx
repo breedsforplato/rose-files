@@ -1,23 +1,31 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Atmosphere, AudioControls } from "@/components/rose/shared";
+import { Game } from "@/components/rose/Game";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "The Rose Files — A mystery in the town of Plato" },
+      { name: "description", content: "Join Detective Rose's investigation in the town of Plato." },
+      { property: "og:title", content: "The Rose Files" },
+      { property: "og:description", content: "A mystery awaits in the town of Plato." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <Atmosphere>
+      <AudioControls />
+      <Game />
+      <footer className="pb-6 text-center">
+        <Link to="/archive" className="font-type text-[10px] tracking-[0.3em] text-muted-foreground/30 hover:text-muted-foreground">
+          FOR DETECTIVE ROSE
+        </Link>
+      </footer>
+    </Atmosphere>
   );
 }
